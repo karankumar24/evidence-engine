@@ -6,6 +6,7 @@
 
 **Checks the claims in a biomedical paper against the papers it cites, and shows you the passages it found.**
 
+<a href="https://github.com/karankumar24/evidence-engine/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/karankumar24/evidence-engine/ci.yml?branch=main&style=flat-square&label=ci" alt="ci"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license"></a>
 
 </div>
@@ -56,7 +57,7 @@ Open http://localhost:8000/upload and add your draft plus the papers it cites. T
 - **Not medical advice.** It checks whether your sources back your sentences, not whether a treatment works.
 - **Built for biomedical papers.** On other subjects it can sound just as sure and still be wrong.
 - **Scanned PDFs don't work.** It needs text it can read.
-- **Run it on your own machine.** It has no login.
+- **Run it on your own machine.** It has no login, so a deployed instance is open to anyone who finds the URL. The repo includes a Fly.io config (`fly.toml`, [docs/DEPLOY.md](docs/DEPLOY.md)); if you use it, put the app behind auth (for example Fly private networking or an access proxy) or keep it local.
 - **Your papers stay with you** unless you use the Explain button.
 
 ## Contributing

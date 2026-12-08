@@ -1,8 +1,8 @@
-# Accessibility — EvidenceEngine v1.2.1
+# Accessibility: EvidenceEngine v1.2.1
 
 ## Static contract tests
 
-The in-code accessibility surface is covered by `tests/web/test_a11y_contracts.py` —
+The in-code accessibility surface is covered by `tests/web/test_a11y_contracts.py`:
 16 pytest contract tests that render every top-level template and every component
 macro, then assert against the produced HTML:
 
@@ -17,7 +17,7 @@ macro, then assert against the produced HTML:
 - `alt` text on every decorative/meaningful image; SVGs used as icons are
   marked `aria-hidden` when adjacent to text labels.
 
-Run: `pytest tests/web/test_a11y_contracts.py -q` — expected result: 16 passed.
+Run: `pytest tests/web/test_a11y_contracts.py -q`. Expected result: 16 passed.
 
 ## Live axe-core report
 

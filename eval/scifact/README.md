@@ -103,12 +103,12 @@ SciFact claim
            get_backend().classify() -> verdict + confidence
 ```
 
-The retrieval is scoped to `cited_doc_ids` — abstracts the claim was written about.
+The retrieval is scoped to `cited_doc_ids`: abstracts the claim was written about.
 This mirrors the production pipeline (users upload source documents).
 
 ## Pitfalls Documented in Research
 
-- HF `split="validation"` = dev-300 (NOT `split="dev"` — raises ValueError)
+- HF `split="validation"` = dev-300 (NOT `split="dev"`: raises ValueError)
 - Gold labels are `"SUPPORT"` / `"CONTRADICT"` (NOT "SUPPORTS" / "REFUTES")
 - HF builder may return >300 rows; always deduplicate on `id` field
 - NEI claims = empty evidence dict; excluded from macro-F1 (not counted as wrong)

@@ -1,4 +1,6 @@
-# EvidenceEngine — Fly.io deployment runbook
+# EvidenceEngine: Fly.io deployment runbook
+
+> **Warning: this app has no login.** A deployed instance is open to anyone who finds the URL, and they can upload papers, read results and use your LLM key through the Explain button. Put it behind auth (for example Fly private networking or an access proxy) or keep it local.
 
 First-time deploy: ~30 minutes. You run seven commands; everything else is
 baked into `Dockerfile` / `fly.toml` / `alembic`.
@@ -12,7 +14,7 @@ baked into `Dockerfile` / `fly.toml` / `alembic`.
    export PATH="$HOME/.fly/bin:$PATH"
    flyctl version     # should print fly v0.x.x
    ```
-2. **Log in to Fly** (opens your browser — only you can do this step):
+2. **Log in to Fly** (opens your browser; only you can do this step):
    ```sh
    flyctl auth login
    ```
@@ -41,7 +43,7 @@ flyctl postgres create --name evidenceengine-db --region sjc \
     --initial-cluster-size 1 --vm-size shared-cpu-1x --volume-size 1
 ```
 
-Save the connection string it prints — you'll need it in step 4.
+Save the connection string it prints. You'll need it in step 4.
 
 ### 3. Attach the database to the app
 
