@@ -203,7 +203,7 @@ tqdm==4.67.3
     #   openai
     #   sentence-transformers
     #   transformers
-transformers==5.5.4
+transformers==5.10.1
     # via sentence-transformers
 typer==0.24.1
     # via
