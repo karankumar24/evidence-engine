@@ -30,7 +30,7 @@ Five stages, all running locally.
 
 ### 1. Parse
 
-`src/evidenceengine/ingestion/` — Accepts PDF or DOCX. Parses with PyMuPDF, producing a list of text blocks each carrying `char_start` and `char_end` offsets into the document's raw text. The parse-then-accept pattern means a failed parse rolls the whole upload back; partial state never lands in the DB.
+`src/evidenceengine/ingestion/`: Accepts PDF or DOCX. Parses with PyMuPDF, producing a list of text blocks each carrying `char_start` and `char_end` offsets into the document's raw text. The parse-then-accept pattern means a failed parse rolls the whole upload back; partial state never lands in the DB.
 
 Table extraction is skipped for PDFs over 50 pages (PyMuPDF's table heuristic is slow on large documents and the win is small for biomedical reviews).
 
@@ -61,7 +61,7 @@ Hybrid retrieval: BM25 (keyword) + BGE-base-en-v1.5 dense embeddings (semantic),
 
 - **BM25** (`bm25s` library): per-source-document index, queried with the claim text. Disk-cached at `INDEX_DIR`.
 - **Dense** (`BAAI/bge-base-en-v1.5`): SentenceTransformer model, max_seq_length=512, embeddings disk-cached by content hash. Falls back to BM25-only when the corpus exceeds `dense_retrieval_max_corpus_size` (3000 chunks; see `core/config.py`). Fail-open: if the dense path errors at runtime the pipeline still returns BM25 results.
-- **Reranker** (`cross-encoder/ms-marco-MiniLM-L6-v2`): scores the union and keeps the top-N. The larger `bge-reranker-v2-m3` is intentionally NOT used — at 568M params it takes 70s per batch on shared CPU.
+- **Reranker** (`cross-encoder/ms-marco-MiniLM-L6-v2`): scores the union and keeps the top-N. The larger `bge-reranker-v2-m3` is intentionally NOT used. At 568M params it takes 70s per batch on shared CPU.
 
 Top spans become `EvidenceSpan` rows carrying `char_start`, `char_end`, `relevance_score`, and the `source_document_id` they came from.
 
@@ -86,7 +86,7 @@ nli_min_confidence_for_verdict            = 0.50   # below this → needs_review
 
 The 0.92 entailment threshold is unusually high because DeBERTa-v3 is overconfident on this calibration band. The 0.75 contradiction threshold was lowered from 0.85 after an internal sweep showed it improved 3-class accuracy and contradiction recall without raising the false-support rate. The sweep ran on the gold set in `eval/benchmark/fixtures/gold/`, which is climate and energy claims rather than biomedical, so its numbers are not quoted here (see `CHALLENGES.md`).
 
-**Self-verify trust guard.** If every retrieved evidence span for a claim came from the *same* document as the claim itself (the report), the verdict is in self-verify mode and `supported` confidences are capped at `self_verify_supported_cap` (0.80). The cap applies to `supported` only — `contradicted` and `insufficient_support` are not capped. See `TRUST_MODEL.md` for why.
+**Self-verify trust guard.** If every retrieved evidence span for a claim came from the *same* document as the claim itself (the report), the verdict is in self-verify mode and `supported` confidences are capped at `self_verify_supported_cap` (0.80). The cap applies to `supported` only; `contradicted` and `insufficient_support` are not capped. See `TRUST_MODEL.md` for why.
 
 Edge cases bypass the model entirely: zero evidence spans → `insufficient_support`; all-unresolvable anchors → `needs_review` (retrieval was skipped earlier, no broad fallback for this case).
 
@@ -131,7 +131,7 @@ Server-rendered HTMX + Alpine.js + Jinja2. Shows all claims for a run sorted by 
                                      └──────────────────┘
 ```
 
-The orchestrator owns its own `async_session_factory` session — it never inherits a request-scoped session. A separate `_mark_failed` function opens a fresh session to persist failures, isolating failure writes from a potentially corrupted primary session.
+The orchestrator owns its own `async_session_factory` session; it never inherits a request-scoped session. A separate `_mark_failed` function opens a fresh session to persist failures, isolating failure writes from a potentially corrupted primary session.
 
 `RunVersion` status transitions: `pending` → `running` → `completed` / `failed`. The dashboard polls run status and renders per-stage progress bars with ETAs based on rolling per-stage wall-clock measurements.
 
@@ -155,15 +155,15 @@ These numbers are from the developer environment. Runs on a busy shared machine 
 
 Key tables:
 
-- `DocumentPacket` — one upload session (one report + N cited sources)
-- `SourceDocument` — one PDF/DOCX file in a packet, with `is_report=True` for the report and `False` for cited papers
-- `RunVersion` — one pipeline run on a packet, holds status + per-stage timing + pipeline config snapshot
-- `Claim` — one extracted factual claim, links to its `SourceDocument` (the report) and `RunVersion`
-- `CitationAnchor` — a citation marker inside a claim sentence; resolves to a specific `SourceDocument` or stays unresolved
-- `EvidenceSpan` — a retrieved passage; carries `char_start`, `char_end`, `relevance_score`, `source_document_id`
-- `Verdict` — one classification result for one claim; `verdict_type`, `confidence_score`, `reasoning`
-- `VerdictEvidence` — join table linking a `Verdict` to the `EvidenceSpan`s that informed it
-- `ReviewDecision` — human reviewer action (approve / reject / flag) on a verdict
+- `DocumentPacket`: one upload session (one report + N cited sources)
+- `SourceDocument`: one PDF/DOCX file in a packet, with `is_report=True` for the report and `False` for cited papers
+- `RunVersion`: one pipeline run on a packet; holds status + per-stage timing + pipeline config snapshot
+- `Claim`: one extracted factual claim; links to its `SourceDocument` (the report) and `RunVersion`
+- `CitationAnchor`: a citation marker inside a claim sentence; resolves to a specific `SourceDocument` or stays unresolved
+- `EvidenceSpan`: a retrieved passage; carries `char_start`, `char_end`, `relevance_score`, `source_document_id`
+- `Verdict`: one classification result for one claim; `verdict_type`, `confidence_score`, `reasoning`
+- `VerdictEvidence`: join table linking a `Verdict` to the `EvidenceSpan`s that informed it
+- `ReviewDecision`: human reviewer action (approve / reject / flag) on a verdict
 
 The `VerdictEvidence → EvidenceSpan` chain is what lets the dashboard show "this verdict, justified by *this exact passage* from *this specific cited paper*." The recent dashboard source-doc filter (commit `8ecb201`) walks this chain to determine which claims belong to which uploaded document.
 
