@@ -152,7 +152,7 @@ python-json-logger==4.1.0
     # via evidenceengine
 python-magic==0.4.27
     # via evidenceengine
-python-multipart==0.0.26
+python-multipart==0.0.31
     # via evidenceengine
 pyyaml==6.0.3
     # via
