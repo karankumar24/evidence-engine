@@ -21,6 +21,6 @@ The verdict models run locally. The only call that leaves your machine is the op
 
 ## Reporting a vulnerability
 
-If you find a way to read or write files outside `UPLOAD_DIR` and `INDEX_DIR`, run code through an upload, or get at an API key or uploaded papers, report it privately. Open this repository's **Security** tab and choose **Report a vulnerability**. If that option isn't shown, open an issue that says only that you have a security report, with no details, and a private channel will be arranged. Please don't put details in a public issue.
+If you find a way to read or write files outside `UPLOAD_DIR` and `INDEX_DIR`, run code through an upload, or get at an API key or uploaded papers, report it privately. Open this repository's **Security** tab and choose **Report a vulnerability**. Please don't put details in a public issue.
 
 This is a single-maintainer project with no bug bounty. You'll get an honest answer about whether and when it will be fixed.
