@@ -52,7 +52,13 @@ class FileStore:
 
         Args:
             packet_id: UUID string for the packet.
+
+        Raises:
+            ValueError: If the resolved path is not inside base_dir.
         """
-        packet_dir = os.path.join(self.base_dir, str(packet_id))
+        packet_dir = os.path.realpath(os.path.join(self.base_dir, str(packet_id)))
+        # Only ever remove a folder inside base_dir, never base_dir itself.
+        if not packet_dir.startswith(self.base_dir + os.sep):
+            raise ValueError(f"Refused to delete outside the upload folder: {packet_id!r}")
         if os.path.exists(packet_dir):
             shutil.rmtree(packet_dir)

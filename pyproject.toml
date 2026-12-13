@@ -50,9 +50,9 @@ dev = [
 # CPU-only (no CUDA on Apple Silicon), and the PyTorch CPU index doesn't
 # ship Mac wheels — so the override and sources redirect apply on Linux
 # only. Without this marker, `uv pip install` fails on macOS with
-# "torch==2.8.0+cpu not available on this platform".
+# "torch==2.13.0+cpu not available on this platform".
 override-dependencies = [
-    "torch==2.8.0+cpu ; sys_platform == 'linux'",
+    "torch==2.13.0+cpu ; sys_platform == 'linux'",
 ]
 
 [[tool.uv.index]]
